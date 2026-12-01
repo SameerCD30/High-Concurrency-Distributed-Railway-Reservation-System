@@ -671,7 +671,7 @@
   color: var(--ink-soft);
 }
 
-/* Class selection panel */
+/* Class panel */
 .train-classes {
   padding: 22px;
   border-left: 1px solid var(--line);

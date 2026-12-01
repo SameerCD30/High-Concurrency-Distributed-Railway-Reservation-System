@@ -8,6 +8,8 @@ import java.util.List;
 
 public interface PassengerBookingRepo extends JpaRepository<PassengerBooking, Long> {
 
+  PassengerBooking findFirstByBookingIdOrderByIdAsc(Long bookingId);
+
     @Query("""
     SELECT pb FROM PassengerBooking pb
     WHERE pb.seat.id = :seatId

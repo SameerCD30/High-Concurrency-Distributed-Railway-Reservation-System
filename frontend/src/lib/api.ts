@@ -73,7 +73,7 @@ async function http<T>(path: string, init?: RequestInit): Promise<T> {
         if (typeof body?.message === 'string') message = body.message
         else if (typeof body?.error === 'string') message = body.error
       } catch {
-        // Keep the status-based message for non-JSON error responses.
+        // Error fallback
       }
       throw new ApiError(response.status, message)
     }
@@ -96,8 +96,7 @@ export async function getStations(): Promise<Station[]> {
     }
     return stations
   } catch (error) {
-    // An older backend may not expose /api/stations at all. Treat that (and an
-    // empty catalogue) as a signal to run the self-contained demo instead.
+    // Demo fallback
     if (shouldFallBack(error) || (error instanceof ApiError && error.status === 404)) {
       setDemoMode(true)
       return DEMO_STATIONS

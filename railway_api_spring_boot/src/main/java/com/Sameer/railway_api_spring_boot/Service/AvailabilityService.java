@@ -36,21 +36,21 @@ public class AvailabilityService {
         String key = cacheKey(trainId, journeyDate, classType);
         String field = boardSeq + "-" + deboardSeq;
 
-        // 1. Try the cache first
+        // Cache lookup
         try {
             Object cached = redis.opsForHash().get(key, field);
             if (cached != null) {
-                return Long.parseLong((String) cached);          // HIT
+                return Long.parseLong((String) cached);          // Cache hit
             }
         } catch (DataAccessException e) {
             log.warn("Cache read failed for {}, using Postgres", key, e);
             return seatRepo.countAvailableSeats(trainId, journeyDate, classType, boardSeq, deboardSeq);
         }
 
-        // 2. MISS: ask Postgres, the source of truth
+        // Database fallback
         long count = seatRepo.countAvailableSeats(trainId, journeyDate, classType, boardSeq, deboardSeq);
 
-        // 3. Remember the answer for next time
+        // Cache update
         try {
             redis.opsForHash().put(key, field, String.valueOf(count));
             redis.expire(key, TTL);

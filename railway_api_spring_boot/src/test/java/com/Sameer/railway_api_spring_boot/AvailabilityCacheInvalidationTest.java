@@ -36,7 +36,7 @@ class AvailabilityCacheInvalidationTest {
     @Autowired
     private JdbcTemplate jdbc;
 
-    private final LocalDate date = LocalDate.of(2032, 3, 1);   // a date only this test uses
+    private final LocalDate date = LocalDate.of(2032, 3, 1);   // Test date
     private final List<String> pnrsToCleanUp = new ArrayList<>();
 
     private Long trainId;
@@ -50,7 +50,7 @@ class AvailabilityCacheInvalidationTest {
         fromStationId = jdbc.queryForObject("SELECT id FROM stations WHERE code = 'NDLS'", Long.class);
         toStationId = jdbc.queryForObject("SELECT id FROM stations WHERE code = 'HWH'", Long.class);
         slKey = AvailabilityService.cacheKey(trainId, date, "SL");
-        redis.delete(slKey);   // start with an empty cache
+        redis.delete(slKey);   // Empty cache
     }
 
     @AfterEach
@@ -64,20 +64,20 @@ class AvailabilityCacheInvalidationTest {
 
     @Test
     void confirmedBookingClearsCacheSoNextSearchIsCorrect() {
-        // 1. Search: fills the cache
+        // Search
         long before = slSeatsAvailable();
         assertEquals(String.valueOf(before), redis.opsForHash().get(slKey, "1-4"),
                 "search should have cached the SL count");
 
-        // 2. Book one SL seat
+        // Book
         BookingResponse response = bookingService.createBooking(slRequest());
         pnrsToCleanUp.add(response.getPnr());
         assertEquals("CONFIRMED", response.getStatus());
 
-        // 3. The booking must have deleted the SL cache key
+        // Cache check
         assertFalse(redis.hasKey(slKey), "a confirmed booking should delete the SL cache key");
 
-        // 4. The next search must show exactly one seat fewer, not a stale number
+        // Fresh result
         assertEquals(before - 1, slSeatsAvailable());
     }
 

@@ -26,7 +26,7 @@ export function saveTrip(ticket: Ticket): StoredTrip {
   try {
     window.localStorage.setItem(TRIPS_KEY, JSON.stringify(next))
   } catch {
-    // Storage can be unavailable in private mode — the ticket still works for this session.
+    // Storage fallback
   }
   return trip
 }
@@ -36,7 +36,7 @@ export function removeTrip(pnr: string): StoredTrip[] {
   try {
     window.localStorage.setItem(TRIPS_KEY, JSON.stringify(next))
   } catch {
-    // Ignore storage failures.
+    // Ignore errors
   }
   return next
 }

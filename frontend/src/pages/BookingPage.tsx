@@ -104,7 +104,7 @@ export function BookingPage() {
         if (active) setRoute(result)
       })
       .catch(() => {
-        // The route is a nice-to-have; booking should still work without it.
+        // Optional route
       })
     return () => {
       active = false

@@ -23,4 +23,5 @@ public class TrainSearchController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate journeyDate) {
         return trainSearchService.searchTrains(fromStationId, toStationId, journeyDate);
     }
+
 }

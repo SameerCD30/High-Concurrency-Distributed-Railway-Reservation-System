@@ -1,4 +1,4 @@
-/* Safar Rail — foundations */
+/* Foundations */
 :root {
   --paper: #f7f2e8;
   --paper-deep: #efe7d7;
@@ -393,7 +393,7 @@ button:disabled {
   color: var(--ink-soft);
 }
 
-/* Cards, chips, notices */
+/* Components */
 .status-chip {
   display: inline-flex;
   align-items: center;

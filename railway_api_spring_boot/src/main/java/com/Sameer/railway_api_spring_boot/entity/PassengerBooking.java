@@ -20,6 +20,9 @@ public class PassengerBooking {
     @JoinColumn(name = "seat_id")
     private Seat seat;
 
+    @Column(name = "class_type", nullable = false)
+    private String classType;
+
     @Column(name = "passenger_name", nullable = false)
     private String passengerName;
 

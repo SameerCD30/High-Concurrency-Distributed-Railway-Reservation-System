@@ -517,7 +517,7 @@
   color: var(--muted);
 }
 
-/* Native date + select */
+/* Date controls */
 .search-field {
   min-width: 0;
 }

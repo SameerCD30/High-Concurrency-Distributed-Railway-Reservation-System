@@ -11,6 +11,7 @@ public class TrainSearchResult {
     private Long trainId;
     private String trainNumber;
     private String trainName;
+    private String trainType;
     private LocalTime departureTime;
     private LocalTime arrivalTime;
     private Integer distanceKm;

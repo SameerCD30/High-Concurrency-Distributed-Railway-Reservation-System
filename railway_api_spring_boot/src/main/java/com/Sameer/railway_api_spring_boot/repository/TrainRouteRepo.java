@@ -9,10 +9,10 @@ import java.util.List;
 
 public interface TrainRouteRepo extends JpaRepository<TrainRoute, Long> {
 
-    // gives you the full ordered stop list for one train
+    // Ordered stops
     List<TrainRoute> findByTrainIdOrderBySequenceNoAsc(Long trainId);
 
-    // the search query: find train IDs where fromStation comes before toStation
+    // Station pair search
     @Query("""
         SELECT tr1.train.id
         FROM TrainRoute tr1
@@ -26,6 +26,8 @@ public interface TrainRouteRepo extends JpaRepository<TrainRoute, Long> {
             @Param("toStationId") Long toStationId
     );
 
-    // fetch the specific route row for a given train+station (needed to get times/seq)
+    // Route lookup
     TrainRoute findByTrainIdAndStationId(Long trainId, Long stationId);
+
+    TrainRoute findByTrainIdAndSequenceNo(Long trainId, Integer sequenceNo);
 }
